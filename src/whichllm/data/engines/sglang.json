@@ -6,19 +6,19 @@
   "evidence": "documented",
   "upstream": {
     "github": "sgl-project/sglang",
-    "version": "0.5.23",
-    "released_at": "2026-11-02",
+    "version": "1.0.0",
+    "released_at": "2026-12-04",
     "status": "active"
   },
-  "checked_at": "2026-11-13",
+  "checked_at": "2026-12-17",
   "sources": [
-    "https://github.com/sgl-project/sglang/releases/tag/v0.5.23",
-    "https://github.com/sgl-project/sglang/blob/v0.5.23/docs/docs/get-started/install.mdx",
-    "https://github.com/sgl-project/sglang/blob/v0.5.23/docs/docs/advanced_features/quantization.mdx",
-    "https://github.com/sgl-project/sglang/blob/v0.5.23/docs/docs/advanced_features/server_arguments.mdx",
-    "https://github.com/sgl-project/sglang/blob/v0.5.23/docs/docs/advanced_features/paged_experts.mdx",
-    "https://github.com/sgl-project/sglang/blob/v0.5.23/python/sglang/cli/serve.py",
-    "https://github.com/sgl-project/sglang/blob/v0.5.23/python/sglang/srt/entrypoints/openai/protocol.py"
+    "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+    "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/get-started/install.mdx",
+    "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/quantization.mdx",
+    "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/server_arguments.mdx",
+    "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/paged_experts.mdx",
+    "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/cli/serve.py",
+    "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/srt/entrypoints/openai/protocol.py"
   ],
   "platforms": [
     {
@@ -30,7 +30,7 @@
   ],
   "safetensors": ["BF16", "FP16", "FP8", "INT8", "AWQ", "GPTQ", "NVFP4", "MXFP4", "BNB_4BIT"],
   "memory": ["gpu", "tensor_parallel", "paged_experts"],
-  "serve": "sglang serve {repo}",
+  "serve": "sglang serve --model-path {repo}",
   "tensor_parallel": "--tp-size {size}",
   "paged_experts": {
     "flags": "--enable-paged-experts --paged-experts-num-resident {resident} --mem-fraction-static {fraction}",
@@ -45,9 +45,9 @@
   "api": ["openai", "anthropic"],
   "install": {
     "docs": "https://github.com/sgl-project/sglang/blob/main/docs/docs/get-started/install.mdx",
-    "linux": "uv pip install --prerelease=allow sglang"
+    "linux": "uv pip install -U \"sglang==1.0.0.*\""
   },
   "detect_binaries": ["sglang"],
   "probe": {"path": "/v1/models", "contains": "\"owned_by\":\"sglang\""},
-  "note": "No native Windows build; it runs under WSL. Its docs also cover AMD Instinct GPUs through ROCm, left out here. Paged Experts runs on one GPU and keeps every expert in pinned RAM, which WSL caps at about half the RAM. It rejects per-tensor FP8 experts at startup. INT8 pages only with SGLang's own w8a8_int8 or block quantization and bitsandbytes not at all, so whichllm leaves both out of it."
+  "note": "No native Windows build; it runs under WSL. Its docs also cover AMD Instinct GPUs through ROCm, left out here. The Paged Experts recipe uses one GPU and pinned RAM, which WSL2 caps at about half of system RAM. It does not enable the optional 1.0 disk tier. It rejects per-tensor FP8 experts at startup. INT8 pages only with SGLang's own w8a8_int8 or block quantization and bitsandbytes not at all, so whichllm leaves both out of it."
 }
